@@ -18,9 +18,12 @@ pw: password
 
 };
 
+//replace with "const response = await fetch(`http://localhost:3000/login`,{" if you are using the website locally
+//in vercel you only use /login
+
 try{
 
-const response = await fetch(`http://localhost:3000/login`,{
+const response = await fetch(`/login`,{
 
 method: "POST",
 headers: {"Content-Type": "application/json"},
@@ -80,7 +83,10 @@ return;
 console.log("organization recieved at JAVASCRIPT side?:", organization);
 try{
 
-const response = await fetch(`http://localhost:3000/register`,{
+//replace with "const response = await fetch(`http://localhost:3000/register`,{" if you are using the website locally
+//in vercel you only use /login
+
+const response = await fetch(`/register`,{
 
 method: "POST",
 headers: {"Content-Type": "application/json"},
@@ -113,7 +119,10 @@ name: username
 console.log("org recieved at JAVASCRIPT side?:", username);
 try{
 
-const response = await fetch(`http://localhost:3000/org`,{
+//replace with "const response = await fetch(`http://localhost:3000/org`,{" if you are using the website locally
+//in vercel you only use /login
+
+const response = await fetch(`/org`,{
 
 method: "POST",
 headers: {"Content-Type": "application/json"},
@@ -151,7 +160,10 @@ assigned_user_id: user_responsible_id
 
 try{
 
-const response = await fetch(`http://localhost:3000/tasks`,{
+//replace with "const response = await fetch(`http://localhost:3000/tasks`,{" if you are using the website locally
+//in vercel you only use /login
+
+const response = await fetch(`/tasks`,{
 
 method: "POST",
 headers: {"Content-Type": "application/json"},
@@ -180,7 +192,10 @@ proj_name: project_name,
 
 try{
 
-const response = await fetch(`http://localhost:3000/newProjects`,{
+//replace with "const response = await fetch(`http://localhost:3000/newProjects`,{" if you are using the website locally
+//in vercel you only use /login
+
+const response = await fetch(`/newProjects`,{
 
 method: "POST",
 headers: {"Content-Type": "application/json"},
@@ -197,7 +212,10 @@ console.log("Error at javascript regarding function new_project() function", err
 
 async function get_projects(){
 
-const response = await fetch('http://localhost:3000/getProjects');
+//replace with "const response = await fetch(`http://localhost:3000/getProjects`,{" if you are using the website locally
+//in vercel you only use /getProjects
+
+const response = await fetch('/getProjects');
 
 const data = await response.json();
 
@@ -222,7 +240,10 @@ dataContainer.appendChild(element);
 
 async function logout(){
 
-const response =  await fetch(`http://localhost:3000/logout`,{
+//replace with "const response = await fetch(`http://localhost:3000/getProjects`,{" if you are using the website locally
+//in vercel you only use /logout
+
+const response =  await fetch(`/logout`,{
 
 method: "POST",
 
