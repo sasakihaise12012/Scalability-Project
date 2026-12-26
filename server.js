@@ -88,9 +88,9 @@ console.log("Login successful!!");
 
 
 const id = user.id;
+console.log("user.id: ", id);
 const role_search = await db_connection.query('SELECT * FROM membership WHERE user_id =$1', [id]);
 
-console.log("user.id: ", id);
 
 membership= role_search.rows[0];
 
