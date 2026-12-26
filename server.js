@@ -85,14 +85,14 @@ console.log("Login failed, unauthorized access!!");
 console.log("Login successful!!");
 //console.log("isMatch value:", isMatch);
 
-console.log("user.id", id);
+
 
 const id = user.id;
 const role_search = await db_connection.query('SELECT * FROM membership WHERE user_id =$1', [id]);
 
+console.log("user.id: ", id);
 
-
-membership= role_search.rows[0]
+membership= role_search.rows[0];
 
 console.log("id:", id, "role: ", membership.role);
 
