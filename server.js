@@ -57,6 +57,8 @@ const password = req.body.pw;
 //if the name is not unique here then then extra code will need 
 //to be put in case the query outputs more than one row with the sama name
 
+console.log("before namesearch in login function");
+
 const name_search = await db_connection.query('SELECT * FROM users WHERE username =$1', [username]);
 
 if (name_search.rows.length ==0){
@@ -67,6 +69,7 @@ return res.status(401).json({error: "Invalid credentials *username not found thr
 
 const user = name_search.rows[0];
 
+console.log("before comparison of password with hashed password");
 const isMatch = await bcrypt.compare(password, user.hashed_password);
 
 if(isMatch == false){
@@ -82,12 +85,16 @@ console.log("Login failed, unauthorized access!!");
 console.log("Login successful!!");
 //console.log("isMatch value:", isMatch);
 
+console.log("user.id", id);
+
 const id = user.id;
 const role_search = await db_connection.query('SELECT * FROM membership WHERE user_id =$1', [id]);
 
 
 
 membership= role_search.rows[0]
+
+console.log("id:", id, "role: ", membership.role);
 
 const payload = {
 
