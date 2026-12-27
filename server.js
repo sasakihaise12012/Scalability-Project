@@ -34,7 +34,7 @@ return res.status(401).send("Not authenticated");
 
 try{
 	//this contains the payload of the token
-	const payload = jwt.verify(token, process.env.JWT_SECRET);
+	const payload = jwt.verify(token, process.env.JWT);
 	console.log("result of the verification: ", payload);
 	req.user=payload;
 	next();
