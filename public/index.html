@@ -50,8 +50,16 @@
     <input type="text" id="new_project" placeholder="Project name" />
     <!--is the ' allowed in placeholder? check it out-->
 
-    <button onclick="new_project()">Save</button>
+    <button type="button" onclick="new_project()">Save</button>
 
+    <dialog id="popup" class="popup">
+        <div id="popup_icon" class="popup-icon"></div>
+        <h2 id="popup_title"></h2>
+        <p id="popup_message"></p>
+        <form method="dialog">
+            <button class="popup-btn">OK</button>
+        </form>
+    </dialog>
     
 
 <div id="get_all_projects">

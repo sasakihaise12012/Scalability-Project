@@ -184,6 +184,11 @@ async function new_project(){
 
 const project_name = document.getElementById("new_project").value;
 
+if (project_name === "") {
+    showPopup("error", "Name missing", "Please enter a project name.");
+    return;
+  }
+
 const body_sent = {
 
 proj_name: project_name,
@@ -202,13 +207,35 @@ headers: {"Content-Type": "application/json"},
 body: JSON.stringify(body_sent)
 });
 
+if (response.ok) {
+      showPopup("success", "Project created", `"${project_name}" was created successfully.`);
+      document.getElementById("new_project").value = "";
+    } else {
+      showPopup("error", "Project not created", data.message || "Something went wrong.");
+    }
+
 }catch(error){
 
 console.log("Error at javascript regarding function new_project() function", error);
-
+showPopup("error", "Connection problem", "Could not reach the server.");
 }
 
 }
+
+
+
+
+function showPopup(type, title, message) {
+  const popup = document.getElementById("popup");
+  popup.className = "popup " + type;
+  document.getElementById("popup_icon").textContent = type === "success" ? "✓" : "✕";
+  document.getElementById("popup_title").textContent = title;
+  document.getElementById("popup_message").textContent = message;
+  popup.showModal();
+}
+
+
+
 
 async function get_projects(){
 
