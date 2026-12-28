@@ -339,9 +339,9 @@ const org_id_ = membership.rows[0].org_id;
 console.log("org id: ", org_id_);
 //console.log("logged user id: ", logged_user_id)
 
-const result = await db_connection.query('SELECT * FROM projects WHERE org_id =$1', [org_id_]);
+const result = await db_connection.query('SELECT id, name FROM projects WHERE org_id =$1', [org_id_]);
 
-const all_projects =await result.rows.map(x => x.name);
+const all_projects =await result.rows;
 
 console.log("Result projects: ", all_projects);
 

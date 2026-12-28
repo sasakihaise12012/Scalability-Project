@@ -162,6 +162,12 @@ try{
 
 //replace with "const response = await fetch(`http://localhost:3000/tasks`,{" if you are using the website locally
 //in vercel you only use /login
+if (project_id == "" || task == "" || description == "" || task_status == "" || user_responsible_id == ""){
+
+  showPopup("Error", "Not all data was filled", `Please fill all the required information`);
+
+}
+
 
 const response = await fetch(`/tasks`,{
 
@@ -169,6 +175,13 @@ method: "POST",
 headers: {"Content-Type": "application/json"},
 body: JSON.stringify(body_sent)
 });
+
+if (response.ok) {
+      showPopup("success", "Task created", `"${task}" was created successfully.`);
+      document.getElementById("new_project").value = "";
+    } else {
+      showPopup("error", "Task was not created", data.message || "Something went wrong.");
+    }
 
 }catch(error){
 
@@ -252,17 +265,43 @@ console.log(Array.isArray(data));
 
 
 document.getElementById("projects-container").style.display = "block";
+
 const dataContainer = document.getElementById("projects-container");
 
-dataContainer.innerHTML = "";
+dataContainer.innerHTML =`
+
+<table class = "projects-table">
+  <thead>
+  
+  <tr><th>ID</th><th>Project name</th></tr>
+  
+  </thead>
+<tbody></tbody>
+</table>
+`;
+
+const tableBody = dataContainer.querySelector("tbody");
+
+data.forEach(project => {
+
+const row = tableBody.insertRow();
+row.insertCell().textContent = project.id;
+row.insertCell().textContent = project.name;
+
+})
+
+/*
+const element = document.createElement('p');
+element.textContent = `Project ID - Project name`;
+dataContainer.appendChild(element);
 
 data.forEach(project => {
 
 const element = document.createElement('p');
-element.textContent =project;
+element.textContent = `${project.id} - ${project.name}`;
 
 dataContainer.appendChild(element);
-});
+});*/
 }
 
 async function logout(){
