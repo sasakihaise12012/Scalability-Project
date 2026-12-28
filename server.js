@@ -315,6 +315,10 @@ const org_id = membership.rows[0].org_id;
 const task_creation = await db_connection.query('INSERT INTO tasks (project_id, title, description, status, assigned_user_id) VALUES ($1, $2, $3, $4, $5)', 
 [proj_id, task_name, task_desc, status, user_id]);
 
+res.json({
+     message: "new Task created",
+     user: task_creation.rows[0]});
+
 }catch(err){
 
 res.status(500).json({error: 'Damn!! at server logic organization failed.'});

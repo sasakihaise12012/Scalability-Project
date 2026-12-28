@@ -176,6 +176,8 @@ headers: {"Content-Type": "application/json"},
 body: JSON.stringify(body_sent)
 });
 
+console.log("response in tasks JS: ", response.ok);
+
 if (response.ok) {
       showPopup("success", "Task created", `"${task}" was created successfully.`);
       document.getElementById("new_project").value = "";
@@ -219,6 +221,8 @@ method: "POST",
 headers: {"Content-Type": "application/json"},
 body: JSON.stringify(body_sent)
 });
+
+console.log("response in tasks JS: ", response.ok);
 
 if (response.ok) {
       showPopup("success", "Project created", `"${project_name}" was created successfully.`);
