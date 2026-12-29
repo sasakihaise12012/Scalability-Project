@@ -164,7 +164,8 @@ try{
 //in vercel you only use /login
 if (project_id == "" || task == "" || description == "" || task_status == "" || user_responsible_id == ""){
 
-  showPopup("Error", "Not all data was filled", `Please fill all the required information`);
+  showPopup("error", "Not all data was filled", `Please fill all the required information`);
+  return;
 
 }
 
@@ -180,10 +181,12 @@ console.log("response in tasks JS: ", response.ok);
 
 if (response.ok) {
       showPopup("success", "Task created", `"${task}" was created successfully.`);
-      document.getElementById("new_project").value = "";
-    } else {
-      showPopup("error", "Task was not created", data.message || "Something went wrong.");
-    }
+      document.getElementById("title").value = "";
+      document.getElementById("Description").value = "";
+      document.getElementById("project_id").value = "";
+      document.getElementById("status").value = "";
+      document.getElementById("user_responsible_id").value = "";
+    } 
 
 }catch(error){
 
