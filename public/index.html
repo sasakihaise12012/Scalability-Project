@@ -30,32 +30,36 @@
 <br>
 
 <div id="website-content" style = "display: none;">
-    <h2>Enter a new task.</h2>
-    <h3>Enter the project.</h3>
 
-    <input type="text" id="project_id" placeholder="Project's id" />
-    <br>
-    <h3>Enter the task</h3>
+    <div class="card">
+
+        <h2>Enter a new task.</h2>
+        <h3>Enter the project.</h3>
+
+        <input type="text" id="project_id" placeholder="Project's id" />
+        <br>
+        <h3>Enter the task</h3>
     
-    <input type="Text" id="title" placeholder="title"/>
-    <input type="Text" id="Description" placeholder="Description"/>
-    <input type="Text" id="status" placeholder="status"/>
-    <input type="Text" id="user_responsible_id" placeholder="Responsible user's id"/>
+        <input type="Text" id="title" placeholder="title"/>
+        <input type="Text" id="Description" placeholder="Description"/>
+        <input type="Text" id="status" placeholder="status"/>
+        <input type="Text" id="user_responsible_id" placeholder="Responsible user's id"/>
 
-    <button onclick="enter_task()">Save</button>
+        <button onclick="enter_task()">Save</button>
 
-
+    </div><br>
     
 
 
 
+    <div class="card">
+        <h2>Enter new project</h2>
 
-    <h2>Enter new project</h2>
+        <input type="text" id="new_project" placeholder="Project name" />
+        <!--is the ' allowed in placeholder? check it out-->
 
-    <input type="text" id="new_project" placeholder="Project name" />
-    <!--is the ' allowed in placeholder? check it out-->
-
-    <button type="button" onclick="new_project()">Save</button>
+        <button type="button" onclick="new_project()">Save</button>
+    </div>
 
     <dialog id="popup" class="popup">
         <div id="popup_icon" class="popup-icon"></div>
@@ -66,17 +70,19 @@
         </form>
     </dialog>
     
-
-<div id="get_all_projects">
-    <h2>Retrieve all projects</h2>
+    <br>
+    <div class="card">
+        <div id="get_all_projects">
+        <h2>Retrieve all projects</h2>
     
-    <button onclick="get_projects()">Retrieve</button>
-    <div id = "projects-retrieved"></div>
+        <button onclick="get_projects()">Retrieve</button>
+        <div id = "projects-retrieved"></div>
+        </div>
     </div>
 <br>
 <div id = "projects-container" style = "display: none;"></div>
 <br>
-<button onclick="logout()">Logout</button>
+<button class="logout-btn" onclick="logout()">Logout</button>
 
 </div>
 </div>

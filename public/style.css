@@ -70,10 +70,11 @@ overflow-y: auto;
     padding: 30px;
     box-sizing: border-box;
 
-    background-color: #f1eded;
-    border-radius: 15px;
+    background-color: #fff;
+    border-radius: 30px;
     overflow-x: auto;
     overflow-y: auto;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
 }
 
 /*
@@ -89,49 +90,31 @@ overflow-y: auto;
 
 }*/
 
-#projects-container {
-  max-width: 600px;
-  margin: 24px auto;
-  border-radius: 12px;
-  overflow: hidden;
-  background: #fff;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
-  animation: projects-in 0.3s ease-out;
+.center-box h2,
+.card h2 {
+  margin: 0 0 16px;
+  font-size: 20px;
+  color: #0d0000;
 }
 
-.projects-table {
-  width: 100%;
-  border-collapse: collapse;
-  color: #1f2937;
+.card h3 {
+  margin: 16px 0 8px;
+  font-size: 14px;
+  color: #200e0e;
 }
 
-.projects-table th,
-.projects-table td {
-  padding: 14px 20px;
-  text-align: left;
+input {
+  box-sizing: border-box;
+  margin-bottom: 12px;
+  padding: 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font: inherit;
 }
 
-.projects-table th {
-  background: #600909;
-  color: #fff;
-}
-
-.projects-table td:first-child {
-  width: 80px;
-  color: #6b7280;
-}
-
-.projects-table tbody tr:hover {
-  background: #f0fdf4;
-}
-
-.projects-table td {
-  border-bottom: 1px solid #e5e7eb;
-}
-
-@keyframes projects-in {
-  from { opacity: 0; transform: translateY(10px); }
-  to   { opacity: 1; transform: none; }
+input:focus {
+  border-color:#ba3f38;
+  outline: 3px solid #bbf7d0;
 }
 
 #Register-screen {
@@ -222,3 +205,79 @@ overflow-y: auto;
   to   { opacity: 1; transform: none; }
 }
 
+#projects-container {
+  max-width: 600px;
+  margin: 24px auto;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  animation: projects-in 0.3s ease-out;
+}
+
+.projects-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: #1f2937;
+}
+
+.projects-table th,
+.projects-table td {
+  padding: 14px 20px;
+  text-align: left;
+}
+
+.projects-table th {
+  background: #600909;
+  color: #fff;
+}
+
+.projects-table td:first-child {
+  width: 80px;
+  color: #6b7280;
+}
+
+.projects-table tbody tr:hover {
+  background: #f0fdf4;
+}
+
+.projects-table td {
+  border-bottom: 1px solid #e5e7eb;
+}
+
+@keyframes projects-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+
+
+button:not(.popup-btn) {
+  padding: 12px 24px;
+  border: 1px solid #15803d;
+  border-radius: 8px;
+  background: #15803d;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:not(.popup-btn):hover {
+  background: #166534;
+}
+
+button:not(.popup-btn):disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+
+
+button.logout-btn {
+  border-color: #b91c1c;
+  background: #fff;
+  color: #b91c1c;
+}
+
+button.logout-btn:hover {
+  background: #fee2e2;
+}
