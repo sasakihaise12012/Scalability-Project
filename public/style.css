@@ -281,3 +281,17 @@ button.logout-btn {
 button.logout-btn:hover {
   background: #fee2e2;
 }
+
+#login-button{
+
+border-color: #15803d;
+  background: #fff;
+  color: #15803d;
+
+}
+
+#login-button:hover{
+
+background: #e1ffe7;
+
+}
